@@ -1,220 +1,268 @@
-<!-- connect css file-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rina's Garden - A Floriography Book</title>
 
-    <title>Rina's Garden - A Floriography Book</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<!-- connect the css file -->
+<link rel="stylesheet" href="style.css">
+<!-- google fonts: Cormorant Garamond (headings) + DM Sans (body text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    
-<header class="navbar">
-    <div class="container nav-inner">
-        <a class="logo" href="#home">Rina's Garden</a>
 
-        <nav class="nav-links" aria-label="main navigation">
-            <a href="#home">Home</a>
-            <a href="#flowers">Your Flowers</a>
-            <a href="#stories">Lyrics</a>
-            <a href="#contact" class="nav-contact">Find your flowers</a>
-        </nav>
-    </div>
-</header>
+<!-- navigation bar: logo + 3 dropdown menus -->
+<header class="navbar"><div class="container nav-inner">
+<a class="logo" href="#home">Rina's Garden</a>
+<nav aria-label="Main navigation"><ul class="nav-links">
+<!-- Home dropdown: jumps to sections further down this page -->
+<li class="has-menu"><a href="#home">Home</a>
+    <div class="dropdown"><a href="#about">About</a><a href="#creator">Creator</a><a href="#aspiration">Aspiration</a></div></li>
 
-<main>
+<!-- Your Flowers dropdown: each link opens that flower's scroll page -->
+<li class="has-menu">
+    <a href="#flowers">Your Flowers</a>
+    <div class="dropdown"><a href="#calla-lily">Calla Lily</a>
+        <a href="#lily">Lily</a>
+        <a href="#tulip">Tulip</a>
+        <a href="#peony">Peony</a>
+        <a href="#lotus">Lotus</a>
+        <a href="#wisteria">Wisteria</a>
+        <a href="#iris">Iris</a>
+    </div></li>
 
-    <section class="hero" id="home">
-        <div class="container">
-            <h1>Welcome to Rina's Garden</h1>
-            <p>Discover the beauty of florigraphy</p>
+<!-- Music dropdown -->
+<li class="has-menu">
+    <a href="#music">Music</a>
+    <div class="dropdown">
+        <a href="#lyrics">Lyrics</a>
+        <a href="#story">The song story</a>
+        <a href="#listen">Listen on Spotify</a>
+    </div></li>
 
-            <a href="#contact" class="button">
-                Find your flower
-            </a> 
-            </div>
+<li><a class="nav-cta" href="#contact">Find your flower</a></li></ul></nav></div></header>
 
-        <div class="hero-image">
-            <img
-            class="hero-image" 
-            src="img/monet.jpg"
-            alt="A pretty flower garden"
-            >
+<!-- everything inside .site-main is the "home" website; it hides itself when a flower page is open -->
+<main class="site-main">
 
-            <div class="image-note"> 
-                Monet - Bridge over a pond of water lilies
-            </div>
-        </div>
-    </section>
+<!-- hero section: welcome title, button and Monet painting -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Welcome to Rina's Garden</h1>
+<p>Discover the beauty of floriography, the language of flowers.</p>
+<a href="#flowers" class="button">Find your flower</a></div>
+<div class="hero-image"><img src="img/monet.jpg" alt="Monet's painting of a bridge over a pond of water lilies">
+    <div class="image-note">Monet, Bridge over a Pond of Water Lilies</div>
+</div></section>
 
-    <section class="intro-strip">
-        <div class="container">
+<!-- introduction -->
+<section class="intro-strip">
+    <div class="container"><p>Floriography, also called the language of flowers, became popular in the Victorian era as a way to send messages through the flowers you chose and how you arranged them. Each flower carries its own unique symbolism, so you can say what words sometimes cannot.</p></div></section>
 
-            <p>
-                Floriagraphy, also known as the language of flowers, was popularized in the Victorian era as a way to convey messages and emotions through the selection and arrangement of flowers.
-                Each flower carries its own unique symbolism, allowing individuals to express feelings that may be difficult to articulate with words alone.
-            </p>
-        </div>
-    </section>
+<!-- about section -->
+<section class="section" id="about">
+    <div class="container split">
+        <div><span class="eyebrow">About</span>
+            <h2>Why I made this website</h2></div>
+<div>
+    <p>I made Rina's Garden because I wanted a place where flowers come with their stories. Every flower on this site has a meaning, a myth or piece of history, and a place in the world where it grows best.</p>
+</div>
+</div>
+</section>
 
-    <section class="section" id="flowers">
-        <div class="container">
-            <div class=""section-header">
-            <span class="eyebrow">The flower collection</span>
-            <h2> What are you trying to say?</h2>
-            <p> Start with a feeling, then explore what flower conveys your messages the best</p>
-        </div>
+<!-- creator section -->
+<section class="section creator" id="creator">
+    <div class="container split flip-order">
+        <div><span class="eyebrow">Creator</span>
+            <h2>Hi, I'm Rina</h2>
+<p>Hi, I'm Rina! I'm a psychology student who loves music, flowers, and finding stories in the most random things. I've always been interested in how people express their feelings, especially the ones that are hard to put into words. I guess that's partly why I find flowers so interesting. There's usually more to them than just looking pretty.</p>
+<p>And that's how this little website came to be.</p>
+</div>
 
-        
+<img class="portrait" src="img/rina.jpg" alt="Portrait of Rina"></div></section>
+
+<!-- aspiration section -->
+<section class="section aspiration" id="aspiration">
+    <div class="container split"><div>
+        <span class="eyebrow">Aspiration</span>
+        <h2>A flower shop, one day</h2></div>
+<div><p>This website is the first step toward a flower shop of my own. I imagine small bouquets that each come with a card explaining what the flowers are saying, so every gift carries a message.</p><p>Until then, this garden is where I practise.</p></div></div></section>
+
+<!-- flower collection section: 7 flip cards (hover/tap = flip, click = open the flower page) -->
+<section class="section" id="flowers"><div class="container"><div class="page-head"><span class="eyebrow">The flower collection</span>
+<h2>What are you trying to say?</h2><p>Start with a feeling, then find the flower that says it best. Hover or tap a card to read its meaning, and open it for the full story.</p></div>
 <div class="flower-grid">
 
-    <!-- Calla Lily card -->
-    <article class="flower-card">
-        <img
-            src="img/anh.jpg"
-            alt="Pink Calla Lily on white background">
+<!-- flip card: Calla Lily -->
+<a class="flip" href="#calla-lily"><div class="flip-inner">
+<div class="face front"><img src="img/calla-card.jpg" alt="Calla Lily" loading="lazy"><h3>Calla Lily</h3></div>
+<div class="face back"><h3>Calla Lily</h3><p>Magnificent beauty. A flower for elegance, rebirth and quiet pride.</p><span>Read the full story</span></div></div></a>
 
-        <div class="flower-card-content">
-            <h3> <strong> Calla Lily </strong> </h3>
-            <p>Magnificent Beauty.</p>
-        </div>
-    </article>
+<!-- flip card: Lily -->
+<a class="flip" href="#lily"><div class="flip-inner">
+<div class="face front"><img src="img/lily-card.jpg" alt="Lily" loading="lazy"><h3>Lily</h3></div>
+<div class="face back"><h3>Lily</h3><p>Purity and sweetness. The flower of fresh starts and gentle affection.</p><span>Read the full story</span></div></div></a>
 
-    <!-- Lily card -->
-    <article class="flower-card">
-        <img
-            src="img/download.png"
-            alt="Lily on white background">
+<!-- flip card: Tulip -->
+<a class="flip" href="#tulip"><div class="flip-inner">
+<div class="face front"><img src="img/tulip-card.jpg" alt="Tulip" loading="lazy"><h3>Tulip</h3></div>
+<div class="face back"><h3>Tulip</h3><p>A declaration of love. Say it simply and let the colour do the work.</p><span>Read the full story</span></div></div></a>
 
-        <div class="flower-card-content">
-            <h3> <strong>Lily</strong></h3>
-            <p>Purity and Sweetness.</p>
-        </div>
-    </article>
+<!-- flip card: Peony -->
+<a class="flip" href="#peony"><div class="flip-inner">
+<div class="face front"><img src="img/peony-card.jpg" alt="Peony" loading="lazy"><h3>Peony</h3></div>
+<div class="face back"><h3>Peony</h3><p>Prosperity, honour and romance. A flower that arrives with a flourish.</p><span>Read the full story</span></div></div></a>
 
-    <!-- Tulip card -->
-    <article class="flower-card">
-        <img
-            src="img/tulip 4.jpg"
-            alt="Pink tulip">
+<!-- flip card: Lotus -->
+<a class="flip" href="#lotus"><div class="flip-inner">
+<div class="face front"><img src="img/lotus-card.jpg" alt="Lotus" loading="lazy"><h3>Lotus</h3></div>
+<div class="face back"><h3>Lotus</h3><p>Purity and rebirth. It rises clean from muddy water.</p><span>Read the full story</span></div></div></a>
 
-        <div class="flower-card-content">
-            <h3><strong>Tulip</strong></h3>
-            <p>Declaration of love.</p>
-        </div>
-    </article>
-    
-    </section>
+<!-- flip card: Wisteria -->
+<a class="flip" href="#wisteria"><div class="flip-inner">
+<div class="face front"><img src="img/wisteria-card.jpg" alt="Wisteria" loading="lazy"><h3>Wisteria</h3></div>
+<div class="face back"><h3>Wisteria</h3><p>Devotion and endurance. It holds on and keeps blooming.</p><span>Read the full story</span></div></div></a>
 
-    <!-- Lyrics part of the website-->
-     <section class="section story-section" id="stories">
-        <div class ="container story-grid">
-            </div>
+<!-- flip card: Iris -->
+<a class="flip" href="#iris"><div class="flip-inner">
+<div class="face front"><img src="img/iris-card.jpg" alt="Iris" loading="lazy"><h3>Iris</h3></div>
+<div class="face back"><h3>Iris</h3><p>Faith, hope and wisdom. A flower that carries a message.</p><span>Read the full story</span></div></div></a>
+</div></div></section>
 
-            <div class="lyrics-content"></div>
-            <span class="eyebrow">Lyrics</span>
-            <h2> calla - wave to earth </h2>
-            <p>
-            Calla
-Someone said that your time <br>
-Will be over soon <br>
-But Calla <br>
-You can always grow back, oh<br>
-If you don't have enough sunlight<br>
-Calla<br>
-Someone said that your time<br>
-Will be over soon<br>
-But Calla<br>
-You can always grow back, oh<br>
-            </p>
+<!-- music section: lyrics link, song story and Spotify player -->
+<section class="section" id="music"><div class="container"><div class="page-head"><span class="eyebrow">Music</span><h2>calla by wave to earth</h2><p>The song that started this garden.</p></div></div>
+<!-- lyrics (only a summary + link, because lyrics are copyrighted) -->
+<div class="music-block" id="lyrics"><div class="container"><h3>Lyrics</h3>
+<p>The song speaks to a calla and tells it that setbacks are not the end, because it can grow back even with little sunlight.</p>
+<p><a class="button" href="https://genius.com/search?q=wave%20to%20earth%20calla" target="_blank" rel="noopener">Read the full lyrics on Genius</a></p></div></div>
+<!-- the song story -->
+<div class="music-block" id="story"><div class="container"><h3>The song story</h3>
+<p>"calla" is by the South Korean indie band wave to earth, written by Daniel Kim. It uses the calla lily as a metaphor for resilience, tender love and renewal after hardship.</p>
+<p>The title addresses the flower, and also a loved one. Even when someone says her time is almost over, the song reassures her that she can grow again. It is a message of healing and inner strength after emotional pain.</p></div></div>
+<!-- Spotify embedded player -->
+<div class="music-block" id="listen"><div class="container"><h3>Listen</h3>
+<iframe title="calla on Spotify" src="https://open.spotify.com/embed/track/0X9qVaLfmgFFaJaYv72V7A" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div></section>
 
-            <div class="lyrics-detail">
-                <h3> The song story </h3>
-                    <p>
-                       The song "calla" by the South Korean indie-pop band wave to earth 
-                       (written by Daniel Kim) uses the calla lily as a central metaphor for 
-                       resilience, tender love, and renewal in the face of hardship <br>
-                       The name "calla" addresses the flower (and symbolically a loved one). 
-                       Even when "someone said that your time will be over soon," the lyrics 
-                       reassure her that she "can always grow back". It is a message of healing and 
-                       inner strength after setbacks or emotional pain.
-                    </p>
-            </div>
+<!-- contact section: form for visitors to tell their story -->
+<section class="section" id="contact"><div class="container contact-grid">
+<!-- left side: text -->
+<div><span class="eyebrow">Find your flower</span><h2>Tell us your story</h2>
+<p>Is there a flower that reminds you of someone, or a feeling you wish you could put into words?</p><p>Every story begins with something worth expressing.</p></div>
+<!-- right side: the form -->
+<form class="contact-form" action="#" method="post">
+<div class="form-group"><label for="visitor-name">Your name</label><input type="text" id="visitor-name" name="name" placeholder="What should we call you?" required></div>
+<div class="form-group"><label for="visitor-email">Your email</label><input type="email" id="visitor-email" name="email" placeholder="you@example.com" required></div>
+<div class="form-group"><label for="visitor-mood">What are you feeling?</label><select id="visitor-mood" name="mood" required>
+<option value="" disabled selected>Choose a feeling</option><option value="love">Love</option><option value="gratitude">Gratitude</option><option value="hope">Hope</option><option value="sadness">Sadness</option><option value="new-beginning">A new beginning</option><option value="other">Something else</option></select></div>
+<div class="form-group"><label for="visitor-message">Your story</label><textarea id="visitor-message" name="message" placeholder="Write whatever is on your mind..." required></textarea></div>
+<button type="submit" class="button">Send your note</button></form></div></section>
 
-    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0X9qVaLfmgFFaJaYv72V7A?utm_source=generator&si=0e9e7030242a4edb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-
-     <!-- Contact form -->
-      <section class="contact-section" id="contact">
-        <div class="container contact-grid">
-            <div class="contact-copy">
-                <span class="eyebrow">Find your flower</span>
-                <h2> Tell us your story </h2>
-                <p>
-                    Is there a flower that reminds you of someone?
-                    Or a feeling you wish you could put into words?
-                </p>
-
-                <p>
-                    Every story begins with something worth expressing.
-                </p>
-            </div>
-            
-            <form class="contact-form" action="#" method="post">
-
-                <div class="form-group">
-                    <label for="visitor-name">Your name</label>
-                    <input
-                    type="text"
-                    id="visitor-name"
-                    name="name"
-                    placeholder="what should we call you?"
-                    required>
-                </div>
-
-                <div class="form-group">
-                    <label for="visitor-email">Your email</label>
-                    <input
-                    type="email"
-                    id="visitor-email"
-                    name="email"
-                    placeholder="you@example.com"
-                    required>
-                </div>
-
-                <div class="form-group">
-                    <label for="visitor-mood">What are you feeling?</label>
-                    <select id="visitor-mood" name="mood" required>
-                        <option value="Choose a feeling"</option>
-                        <option value="love">Love</option>
-                        <option value="gratitude">Gratitude</option>
-                        <option value="hope">Hope</option>
-                        <option value="sadness">Sadness</option>
-                        <option value="new-beginning">A new beginning</option>
-                        <option value="other">Something else</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="visitor-message">Your story</label>
-                    <textarea
-                    id="visitor-message"
-                    name="message"
-                    placeholder="write whatever is on your mind..."
-                    required
-                    ></textarea>
-                </div>
-
-                <button type="submit" class="button">
-                    Send your note
-                </button> 
-        </div>
-      </section>
 </main>
+<!-- end of the home website -->
+
+
+<!-- ===== FLOWER PAGE: Calla Lily (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="calla-lily">
+<!-- Calla Lily intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Zantedeschia aethiopica</p>
+    <h1>Calla Lily</h1>
+</div><img class="float" src="img/calla-lily-png.png" alt="Calla Lily" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/calla-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Calla Lily scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="calla-lily-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="calla-lily-m">Meaning</h2><p><strong>Magnificent beauty, purity and rebirth.</strong></p><p>Its smooth, trumpet-shaped petal looks like it was drawn with one clean line. In the language of flowers it stands for elegance and for starting again, which is why it appears at weddings and at Easter.</p></div><img class="float" src="img/calla-b.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/calla-lily-png.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Calla Lily scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="calla-lily-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="calla-lily-s">Story and history</h2><p>The calla lily is not a true lily. Its name comes from the Greek word kallos, meaning beauty, and the genus Zantedeschia honours the Italian botanist Giovanni Zantedeschi.</p><p>What looks like one big petal is actually a spathe wrapped around a small yellow spike. Artists loved it: Diego Rivera painted calla lilies again and again in the 1930s.</p></div><img class="float" src="img/calla-lily-png.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/calla-b.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Calla Lily scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="calla-lily-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="calla-lily-w">Where it grows best</h2><p>It comes from southern Africa, where it grows wild beside streams and wet fields. Today it is grown as a cut flower around the world.</p><ul><li>South Africa (native home)</li><li>The Netherlands</li><li>New Zealand</li><li>Colombia</li></ul></div><img class="float" src="img/calla-b.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/calla-lily-png.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Calla Lily ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#iris">Previous: Iris</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#lily">Next: Lily</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Lily (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="lily">
+<!-- Lily intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Lilium</p><h1>Lily</h1></div><img class="float" src="img/lily.png" alt="Lily" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/lily-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Lily scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="lily-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="lily-m">Meaning</h2><p><strong>Purity and sweetness.</strong></p><p>White lilies speak of innocence and devotion; orange ones are bolder and speak of passion. A lily says something sincere without being loud.</p></div><img class="float" src="img/lily.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/lily-b.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Lily scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="lily-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="lily-s">Story and history</h2><p>In a Greek myth, a few drops of the goddess Hera's milk fell to earth as she nursed the baby Heracles. The spilled milk became the Milky Way in the sky, and the lilies on the ground.</p><p>Later, the white Madonna lily became a symbol of purity in Christian art.</p></div><img class="float" src="img/lily-b.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/lily.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Lily scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="lily-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="lily-w">Where it grows best</h2><p>Wild lilies grow across the Northern Hemisphere, with the greatest variety in Asia. Most lily bulbs sold today are grown in the Netherlands.</p><ul><li>China and Japan (wild species)</li><li>The Netherlands (bulbs)</li><li>Mediterranean Europe (Madonna lily)</li></ul></div><img class="float" src="img/lily.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/lily-b.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Lily ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#calla-lily">Previous: Calla Lily</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#tulip">Next: Tulip</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Tulip (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="tulip">
+<!-- Tulip intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Tulipa</p><h1>Tulip</h1></div><img class="float" src="img/tulip.png" alt="Tulip" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/tulip-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Tulip scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="tulip-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="tulip-m">Meaning</h2><p><strong>A declaration of love.</strong></p><p>Red tulips say "I love you" in the plainest way, yellow ones once meant hopeless love and now mean cheer, and pink ones wish someone happiness.</p></div><img class="float" src="img/tulip.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/tulip-b.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Tulip scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="tulip-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="tulip-s">Story and history</h2><p>A Persian legend tells of Farhad, who loved the princess Shirin. When he was falsely told she had died, he rode off a cliff, and red tulips grew where his blood fell.</p><p>The tulip then became a treasure of the Ottoman court, and in the 1630s the Dutch bought bulbs for enormous prices in an event known as Tulip Mania.</p></div><img class="float" src="img/tulip-b.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/tulip.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Tulip scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="tulip-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="tulip-w">Where it grows best</h2><p>Tulips began in the mountains of Central Asia and Turkey. Today the Netherlands is famous for them, and every spring millions bloom at Keukenhof.</p><ul><li>The Netherlands (Keukenhof)</li><li>Turkey (a national symbol)</li><li>Central Asia (wild origin)</li></ul></div><img class="float" src="img/tulip.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/tulip-b.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Tulip ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#lily">Previous: Lily</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#peony">Next: Peony</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Peony (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="peony">
+<!-- Peony intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Paeonia</p><h1>Peony</h1></div><img class="float" src="img/peony.png" alt="Peony" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/ranunculus.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Peony scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="peony-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="peony-m">Meaning</h2><p><strong>Prosperity, honour and a happy marriage.</strong></p><p>Peonies are the flower of good fortune. Their layered petals look like generosity, and in China they are given to wish someone a rich and happy life.</p></div><img class="float" src="img/peony.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/ranunculus.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Peony scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="peony-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="peony-s">Story and history</h2><p>The Greek name Paeonia comes from Paeon, a healer who learned medicine from the god Asclepius. When his teacher grew jealous, the gods saved Paeon by turning him into a flower.</p><p>In China the peony is called the king of flowers and has been grown in imperial gardens for over a thousand years.</p></div><img class="float" src="img/ranunculus.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/peony.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Peony scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="peony-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="peony-w">Where it grows best</h2><p>China is the heart of peony growing. The city of Luoyang holds a famous peony festival every spring, and Heze in Shandong is a major growing region.</p><ul><li>Luoyang, China</li><li>Heze, China</li><li>The Netherlands and the USA (cut flowers)</li></ul></div><img class="float" src="img/peony.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/ranunculus.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Peony ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#tulip">Previous: Tulip</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#lotus">Next: Lotus</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Lotus (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="lotus">
+<!-- Lotus intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Nelumbo nucifera</p><h1>Lotus</h1></div><img class="float" src="img/lotus.png" alt="Lotus" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/lotus-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Lotus scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="lotus-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="lotus-m">Meaning</h2><p><strong>Purity, enlightenment and rebirth.</strong></p><p>The lotus grows in muddy ponds yet opens spotless, so it stands for a mind that stays clear in hard conditions. In Vietnam, where it is the national flower, it also means humility and resilience.</p></div><img class="float" src="img/lotus.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/lotus-b.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Lotus scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="lotus-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="lotus-s">Story and history</h2><p>In Buddhist tradition, lotus flowers are said to have bloomed under the baby Buddha's first steps. In ancient Egypt, the blue lotus opened at dawn, so it was linked to the sun and to rebirth.</p><p>Each night many lotus flowers close and sink slightly, then open again at sunrise.</p></div><img class="float" src="img/lotus-b.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/lotus.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Lotus scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="lotus-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="lotus-w">Where it grows best</h2><p>Lotus is grown across Asia. In Vietnam it fills ponds in Dong Thap and around Hue, and in India it is the national flower.</p><ul><li>Dong Thap and Hue, Vietnam</li><li>India</li><li>China and Thailand</li></ul></div><img class="float" src="img/lotus.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/lotus-b.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Lotus ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#peony">Previous: Peony</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#wisteria">Next: Wisteria</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Wisteria (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="wisteria">
+<!-- Wisteria intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Wisteria sinensis</p><h1>Wisteria</h1></div><img class="float" src="img/wisteria.png" alt="Wisteria" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/wisteria-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Wisteria scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="wisteria-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="wisteria-m">Meaning</h2><p><strong>Devotion, endurance and "I cling to you".</strong></p><p>Wisteria twines tightly around whatever it grows on and can live for generations. It says that love lasts, and that patience pays off with a waterfall of flowers.</p></div><img class="float" src="img/wisteria.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/wisteria-b.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Wisteria scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="wisteria-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="wisteria-s">Story and history</h2><p>The botanist Thomas Nuttall named the genus Wisteria in 1818, usually said to honour the American anatomist Caspar Wistar.</p><p>In Japan, the flower is called fuji and has been admired since ancient poetry. Blooming wisteria is a spring ritual, with whole festivals built around it.</p></div><img class="float" src="img/wisteria-b.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/wisteria.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Wisteria scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="wisteria-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="wisteria-w">Where it grows best</h2><p>Wisteria is native to China, Japan and Korea. In Japan, the Ashikaga Flower Park in Tochigi is famous for its huge, century-old vines.</p><ul><li>Ashikaga, Japan</li><li>Kyoto, Japan</li><li>China (native range)</li><li>Eastern USA (garden vines)</li></ul></div><img class="float" src="img/wisteria.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/wisteria-b.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Wisteria ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#lotus">Previous: Lotus</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#iris">Next: Iris</a></div></div></section>
+</article>
+
+<!-- ===== FLOWER PAGE: Iris (hidden until its link is clicked, see .flower-page:target in CSS) ===== -->
+<article class="flower-page" id="iris">
+<!-- Iris intro: big title with PNG flowers that float away as you scroll -->
+<section class="f-hero"><div><p class="latin">Iris germanica</p><h1>Iris</h1></div><img class="float" src="img/iris.png" alt="Iris" style="--w:min(26vw,300px);left:6%;top:14%;--x0:0;--y0:0;--x1:-6vw;--y1:-55vh;--r0:-8deg;--r1:10deg"><img class="float" src="img/iris-b.png" alt="" style="--w:min(20vw,240px);left:74%;top:52%;--x0:0;--y0:0;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-16deg"><p class="hint">Scroll to read its story</p></section>
+<!-- Iris scene 1: meaning (tall section; the .stage inside stays stuck on screen while you scroll) -->
+<section class="scene s1" aria-labelledby="iris-m"><div class="stage"><div class="scene-text"><span class="num">01</span><h2 id="iris-m">Meaning</h2><p><strong>Faith, hope and wisdom.</strong></p><p>The iris is the messenger of flowers. Giving one means you have news, or that you want to send courage to someone far away.</p></div><img class="float" src="img/iris.png" alt="" style="--w:min(34vw,380px);left:58%;top:14%;--x0:6vw;--y0:70vh;--x1:-4vw;--y1:-70vh;--r0:-10deg;--r1:8deg"><img class="float" src="img/iris-b.png" alt="" style="--w:min(18vw,210px);left:80%;top:58%;--x0:0;--y0:90vh;--x1:3vw;--y1:-60vh;--r0:12deg;--r1:-10deg"></div></section>
+<!-- Iris scene 2: myth / history -->
+<section class="scene s2" aria-labelledby="iris-s"><div class="stage"><div class="scene-text"><span class="num">02</span><h2 id="iris-s">Story and history</h2><p>Iris was the Greek goddess of the rainbow, who carried messages between gods and humans. Greeks planted irises on graves so she could guide souls on their way.</p><p>The French fleur-de-lis is believed to be a stylised iris, and the flower is also the emblem of the city of Florence.</p></div><img class="float" src="img/iris-b.png" alt="" style="--w:min(32vw,360px);left:60%;top:20%;--x0:-4vw;--y0:70vh;--x1:5vw;--y1:-70vh;--r0:8deg;--r1:-12deg"><img class="float" src="img/iris.png" alt="" style="--w:min(15vw,180px);left:86%;top:8%;--x0:0;--y0:90vh;--x1:-3vw;--y1:-50vh;--r0:-6deg;--r1:14deg"></div></section>
+<!-- Iris scene 3: where it grows best -->
+<section class="scene s3" aria-labelledby="iris-w"><div class="stage"><div class="scene-text"><span class="num">03</span><h2 id="iris-w">Where it grows best</h2><p>Irises grow across the Northern Hemisphere. Florence in Italy celebrates them with its Giardino dell'Iris each spring, and France and the USA are known for iris breeding.</p><ul><li>Florence, Italy</li><li>France</li><li>Tennessee, USA (state flower)</li></ul></div><img class="float" src="img/iris.png" alt="" style="--w:min(30vw,340px);left:62%;top:30%;--x0:4vw;--y0:80vh;--x1:-5vw;--y1:-75vh;--r0:6deg;--r1:-10deg"><img class="float" src="img/iris-b.png" alt="" style="--w:min(16vw,190px);left:84%;top:10%;--x0:0;--y0:60vh;--x1:2vw;--y1:-80vh;--r0:-12deg;--r1:8deg"></div></section>
+<!-- Iris ending: previous / next flower links -->
+<section class="f-end"><div class="container"><h2>Keep exploring</h2><div class="links"><a class="button" href="#wisteria">Previous: Wisteria</a><a class="button" href="#flowers">All flowers</a><a class="button" href="#calla-lily">Next: Calla Lily</a></div></div></section>
+</article>
+
 </body>
+</html>

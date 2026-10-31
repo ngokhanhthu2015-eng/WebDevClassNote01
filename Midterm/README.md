@@ -2,6 +2,8 @@
 
 ## 1. Project Overview
 
+Slide deck: https://canva.link/uc6pw8oomcarsrg
+
 **Rina's Garden** is a website introducing floriography, the language of flowers. It explores how flowers can communicate emotions, meanings, and personal stories without words.
 
 The website combines flower symbolism, visual storytelling, and music to create a calm, journal-like experience. Users can explore the meanings of different flowers, discover a connection between a flower and a song, and use the contact form to reflect on their feelings.
@@ -189,58 +191,20 @@ The embedded player depends on Spotify's availability and the visitor's device o
 The stylesheet includes a media query for screens with a maximum width of 768 pixels.
 
 ```css
-@media (max-width: 768px) {
-    .nav-inner {
-        flex-direction: column;
-        justify-content: center;
-        padding: 16px 0;
-        gap: 12px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 18px;
-        font-size: 0.82rem;
-    }
-}
+@media (max-width:768px){
+  .nav-inner{flex-direction:column;padding:12px 0;gap:0}
+  .nav-links{flex-wrap:wrap;justify-content:center;gap:0 18px;font-size:.85rem}
+  .nav-links>li>a{padding:10px 0}
+  .hero,.split,.contact-grid{display:block}
+  .hero-image,.split>*+*,.contact-form{margin-top:40px}
+  .split.flip-order>:first-child{order:0}
+  .float{--w:150px!important}
+  .scene{height:220vh}
 ```
-
-### Explanation
-
-- `@media (max-width: 768px)` applies these styles when the viewport is 768 pixels wide or narrower.
-- `flex-direction: column` stacks the navigation elements vertically.
-- `flex-wrap: wrap` allows navigation links to move onto additional lines when space is limited.
-- `justify-content: center` centers the navigation links.
-- Smaller gaps and font sizes help the navigation fit on narrow screens.
 
 The purpose of this media query is to make the navigation easier to use on mobile devices. The current responsive rules mainly address the navigation, so other sections still need additional testing and adjustments.
 
-## 11. Current Limitations
-
-The current version establishes the main content and visual structure, but several areas could be improved:
-
-- The contact form does not yet connect to a service that receives submissions.
-- Responsive styling is currently limited mainly to the navigation menu.
-- The navigation hover effect changes color but does not yet include a transform or animation.
-- Google Fonts are linked in the HTML, but the stylesheet still needs to use the intended fonts consistently.
-- The flower cards could include more detailed descriptions and additional flower varieties.
-- The website needs testing on an actual mobile phone to check its layout and usability.
-
-## 12. Next Steps
-
-If I had more time to develop Rina's Garden, I would:
-
-1. **Improve responsive design:** Add media queries for the hero section, flower cards, music player, and contact form.
-2. **Add more interactions:** Introduce subtle animations or hover effects to make the website feel more engaging.
-3. **Improve positioning:** Experiment with CSS positioning to place decorative flower elements and animations more precisely.
-4. **Expand flower content:** Add more flower cards, images, and detailed explanations of their symbolism.
-5. **Improve navigation:** Explore a dropdown menu or a navigation bar that remains visible while scrolling.
-6. **Connect the contact form:** Add a form-processing service so submissions can be received.
-7. **Refine typography:** Apply the linked Google Fonts consistently throughout the website.
-8. **Test across devices:** Check the layout on an actual phone and make adjustments based on the results.
-
-## 13. Project Files
+## 11. Project Files
 
 The project repository should contain:
 

@@ -1,221 +1,419 @@
-/* color variable */
-:root {
-        --color-background: #F8F4ED;
-        --color-paper: #FFFCF7;
-        --color-text: #352F2B;
-        --color-muted: #756D64;
-        --color-accent: #8B4B5A;
-        --color-accent-dark: #683543;
-        --color-border: #E3D9CC;
-        --color-green: #64745B;
+/** COLOUR + FONT VARIABLES: change a colour here and it updates everywhere **/
+:root{
+  --bg:#F8F4ED; --paper:#FFFCF7; --text:#352F2B; --muted:#756D64;
+  --accent:#8B4B5A; --accent-dark:#683543; --green:#64745B;
+  --plum:#2E1D24; --rose-deep:#5A2D3B; --sage-deep:#34402F; --cream:#F3E6D8;
+  --display:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --body:'DM Sans','Gill Sans',Calibri,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(2.2rem,4.5vw,3.6rem)}
+h3{font-size:1.6rem}
+p{color:var(--muted);margin:0 0 1em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.container{width:min(1120px,88%);margin:0 auto}
+.section{padding:90px 0;scroll-margin-top:80px}
+.eyebrow{color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.08em}
+.button{display:inline-block;padding:12px 28px;border:1px solid var(--accent);border-radius:999px;
+  color:var(--accent-dark);font-weight:500;background:none;cursor:pointer;font:inherit;transition:background .25s,color .25s}
+.button:hover{background:var(--accent);color:var(--paper)}
+
+/** NAVIGATION BAR: sticky top bar. The dropdown menus stay hidden (opacity 0) and appear when you hover over or tab into the menu item **/
+.navbar{position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(248,244,237,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid #e6dccf}
+
+.nav-inner{min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px}
+
+.logo{font-family:var(--display);
+  font-size:1.9rem;
+  font-weight:600;
+  color:var(--accent-dark)}
+
+.nav-links{display:flex;
+  align-items:center;
+  gap:30px;
+  font-size:.92rem}
+
+.nav-links>li{position:relative}
+
+.nav-links>li>a{display:block;
+  padding:26px 0;
+  transition:color .2s}
+
+.nav-links>li>a:hover,.nav-links>li:focus-within>a{color:var(--accent)}
+
+.has-menu>a::after{content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin-left:8px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-3px) rotate(45deg)}
+
+.dropdown{position:absolute;
+  top:100%;
+  left:-18px;
+  min-width:210px;
+  padding:10px 0;
+  background:var(--paper);
+  border:1px solid #e6dccf;
+  border-radius:4px;
+  box-shadow:0 14px 30px rgba(53,47,43,.12);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .25s,transform .25s,visibility .25s}
+
+.has-menu:hover>.dropdown,.has-menu:focus-within>.dropdown{opacity:1;visibility:visible;transform:none}
+
+.dropdown a{display:block;
+  padding:8px 22px;
+  transition:background .2s,color .2s,padding .2s}
+
+.dropdown a:hover{
+  background:var(--bg);
+  color:var(--accent);
+  padding-left:28px}
+
+.nav-cta{border:1px solid var(--accent);
+  border-radius:999px;
+  padding:8px 20px!important;
+  color:var(--accent-dark)}
+
+.nav-cta:hover{
+  background:var(--accent);
+  color:var(--paper)!important}
+
+/** HOME PAGE: hero, intro strip, about / creator / aspiration (two-column .split layout), contact form **/
+
+/** HERO SECTION: welcome text on the left, painting on the right **/
+.hero{display:flex;
+  align-items:center;
+  gap:56px;
+  padding:70px 6%}
+
+.hero-text{flex:1}
+
+.hero h1{
+  font-size:clamp(3rem,6.5vw,5.6rem);
+  margin-bottom:.3em}
+
+.hero-text p{
+  font-size:1.15rem;
+  max-width:34ch}
+
+.hero-image{flex:1;
+  position:relative;
+  background:linear-gradient(160deg,#e9d3d3,#cdd6c2);
+  border-radius:4px;
+  min-height:420px}
+
+.hero-image img{width:100%;
+  height:480px;
+  object-fit:cover;
+  border-radius:4px}
+
+.image-note{
+  position:absolute;
+  left:0;
+  bottom:-30px;
+  font-size:.8rem;
+  font-style:italic;
+  color:var(--muted)}
+  
+/** INTRO STRIP: centred sentence on a lighter band **/
+.intro-strip{
+  background:var(--paper);
+  padding:60px 0;
+  border-block:1px solid #e9dfd2}
+
+.intro-strip p{
+  max-width:760px;
+  margin:0 auto;
+  text-align:center;
+  font-family:var(--display);
+  font-size:1.55rem;
+  line-height:1.5;color:var(--text)}
+
+/** SPLIT LAYOUT: two equal columns (heading + text, or text + photo) **/
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center}
+
+.split.flip-order>:first-child{order:2}
+
+.portrait{
+  aspect-ratio:4/5;
+  object-fit:cover;
+  width:100%;
+  border-radius:4px;
+  background:linear-gradient(160deg,#e9d3d3,#d6dcc9)}
+
+/** ASPIRATION SECTION: dark green background to stand out **/
+
+.aspiration{
+  background:var(--sage-deep);
+  color:var(--cream)
+}
+.aspiration p{color:#cfd5c6}.aspiration .eyebrow{color:#e3b8c2}
+
+/** CONTACT SECTION: text on the left, form on the right **/
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px}
+
+.contact-form{
+  background:var(--paper);
+  padding:36px;
+  border-radius:4px;
+  border:1px solid #e9dfd2}
+
+.form-group{margin-bottom:18px}
+
+label{display:block;
+  font-size:.9rem;
+  font-weight:500;
+  margin-bottom:6px}
+
+input,select,textarea{
+  width:100%;
+  padding:12px 14px;
+  font:inherit;
+  color:var(--text);
+  background:var(--bg);
+  border:1px solid #d9cdbd;
+  border-radius:3px}
+
+textarea{min-height:130px;
+  resize:vertical}
+
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+
+/** FLIP CARDS: .flip-inner rotates 180 degrees on hover/focus; front and back faces use backface-visibility so only one side shows **/
+.page-head{
+  padding:80px 0 30px;
+  max-width:640px}
+
+/** FLOWER GRID: cards auto-fit into as many columns as fit the screen **/
+.flower-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:28px;
+  padding-bottom:100px}
+
+.flip{
+  display:block;
+  perspective:1200px;
+  aspect-ratio:3/4}
+
+.flip-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+
+.flip:hover .flip-inner,.flip:focus .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:4px;
+  overflow:hidden}
+
+.face.front img{
+  width:100%;
+  height:100%;
+  object-fit:cover}
+
+.face.front h3{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  margin:0;
+  padding:50px 20px 18px;
+  color:#fff;
+  background:linear-gradient(transparent,rgba(46,29,36,.65))}
+
+.face.back{
+  transform:rotateY(180deg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:30px;
+  background:var(--plum);color:var(--cream)}
+
+.face.back h3{color:var(--cream)}.face.back p{color:#d9c8c0}
+
+.face.back span{margin-top:auto;font-size:.85rem;color:#e3b8c2}
+
+/** MUSIC SECTION: lyrics, song story and Spotify blocks **/
+.music-block{padding:70px 0;
+  scroll-margin-top:80px;
+  border-top:1px solid #e6dccf}
+
+.music-block .container{max-width:760px}
+
+.music-block iframe{border:0;
+  border-radius:12px}
+
+/** FLOWER PAGES: only one is visible at a time.
+    Each flower page is hidden by default. When the address ends in its id (e.g. #peony),
+    :target makes it show, and the home website (.site-main) hides itself. **/
+.flower-page{display:none}
+.flower-page:target{display:block}
+body:has(.flower-page:target) .site-main{display:none}
+.creator{background:var(--paper)}
+
+/** FLOWER PAGES: scroll scenes **/
+/** FLOWER PAGE INTRO: full-screen title with floating PNGs **/
+.f-hero{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--bg)}
+
+.f-hero h1{
+  font-size:clamp(4.5rem,16vw,13rem);
+  color:var(--accent-dark);
+  margin:0;
+  position:relative;
+  z-index:2}
+
+.f-hero .latin{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:1.5rem;
+  position:relative;
+  z-index:2}
+
+.f-hero .hint{
+  position:absolute;
+  bottom:28px;
+  left:0;
+  right:0;
+  font-size:.85rem;
+  color:var(--muted);
+  z-index:2}
+
+/** SCENES: coloured full-width sections (s1 rose, s2 plum, s3 green) **/
+.scene{
+  position:relative;
+  color:var(--cream)}
+
+.scene.s1{background:var(--rose-deep)}.scene.s2{background:var(--plum)}.scene.s3{background:var(--sage-deep)}
+
+.stage{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+  display:grid;
+  align-items:center}
+
+.scene-text{
+  position:relative;
+  z-index:2;
+  width:min(520px,86%);
+  margin-left:max(7%,calc(50% - 560px))}
+
+.scene-text .num{
+  font-family:var(--display);
+  font-size:1.4rem;
+  color:#e3b8c2;
+  display:block;
+  margin-bottom:6px}
+
+.scene-text h2{color:var(--cream)}
+
+.scene-text p{
+  color:#e4d6cc;
+  font-size:1.08rem}
+
+.scene-text ul li{
+  padding:8px 0;
+  border-top:1px solid rgba(243,230,216,.25);
+  color:#e4d6cc}
+
+/** FLOATING PNG FLOWERS: positioned with left/top, moved by the keyframes **/
+.float{
+  position:absolute;
+  z-index:1;
+  width:var(--w,260px);
+  height:auto;
+  pointer-events:none;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+
+.f-hero .float{filter:drop-shadow(0 14px 24px rgba(53,47,43,.2))}
+
+/** FLOWER PAGE ENDING: previous / next buttons **/
+.f-end{
+  padding:90px 0;
+  text-align:center;
+  background:var(--bg)}
+.f-end .links{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:24px}
+
+/** SCROLL ANIMATION: each .scene is 260vh tall, and .stage inside it is sticky, so it stays on screen while the page scrolls.
+    @keyframes textShow = text fades/unblurs in then out. @keyframes drift = PNG flowers float upward.
+    animation-timeline ties the animation to scroll position instead of time. **/
+@supports (animation-timeline:view()){
+  .scene{height:260vh;view-timeline:--sc block}
+  @keyframes textShow{
+    0%,18%{opacity:0;filter:blur(14px);transform:translateY(40px)}
+    34%,64%{opacity:1;filter:blur(0);transform:none}
+    80%,100%{opacity:0;filter:blur(10px);transform:translateY(-40px)}}
+  @keyframes drift{
+    0%{opacity:0;transform:translate(var(--x0,0),var(--y0,60vh)) rotate(var(--r0,-10deg)) scale(.9)}
+    22%{opacity:1}
+    78%{opacity:1}
+    100%{opacity:0;transform:translate(var(--x1,0),var(--y1,-60vh)) rotate(var(--r1,10deg)) scale(1.05)}}
+  @keyframes heroOut{to{transform:translateY(-25vh) scale(.94);opacity:0}}
+  @keyframes heroFloat{to{transform:translate(var(--x1,0),var(--y1,-40vh)) rotate(var(--r1,14deg))}}
+  .scene-text{animation:textShow linear both;animation-timeline:--sc}
+  .float{animation:drift linear both;animation-timeline:--sc}
+  .f-hero h1,.f-hero .latin{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  .f-hero .float{animation:heroFloat linear both;animation-timeline:scroll(root);animation-range:0 120vh;opacity:1}
 }
 
-/* basic page styling */
-* {
-        box-sizing: border-box;
+/** stacks columns and shrinks the floating flowers on screens under 768px **/
+@media (max-width:768px){
+  .nav-inner{flex-direction:column;padding:12px 0;gap:0}
+  .nav-links{flex-wrap:wrap;justify-content:center;gap:0 18px;font-size:.85rem}
+  .nav-links>li>a{padding:10px 0}
+  .hero,.split,.contact-grid{display:block}
+  .hero-image,.split>*+*,.contact-form{margin-top:40px}
+  .split.flip-order>:first-child{order:0}
+  .float{--w:150px!important}
+  .scene{height:220vh}
 }
-
-html {
-        scroll-behavior: smooth;
+/** turns off animation for people who set reduced motion on their device **/
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .scene{height:auto}.stage{position:relative;min-height:100vh}
 }
-
-body {
-    margin: 0;
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    line-height: 1.7;
-}
-
-img {
-        display: block;
-        max-width: 100%;
-}
-
-a {
-        color: inherit;
-        text-decoration: none;
-}
-
-h1, h2, h3 {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 400;
-    line-height: 1.2;
-}
-
-h2 {
-        font-size: clamp(2rem, 4vw, 3.2rem);
-}
-
-p {
-        color: var(--color-muted);
-}
-
-.container {
-        width: min(1120px, 88%);
-        margin: 0 auto;
-}
-
-.section {
-        padding: 90px 0;
-        scroll-margin-top: 90px;
-}
-
-.eyebrow {
-        color: var(--color-accent);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-}
-
-.section-heading {
-        max-width: 650px;
-        margin-bottom: 42px;
-}
-
-.section-heading h2 {
-        margin: 12 px 0;
-}
-
-.section-heading p {
-        max-width: 550px;
-}
-
-/* navigation styling */
-
-.nav-inner {
-        min-height: 76px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 24px;
-}
-
-.logo {
-        color: var(--color-accent-dark);
-        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        font-size: 1.5rem;
-        font-weight: 600;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    font-size: 0.88rem;
-}
-
-.nav-links a {
-    transition: color 0.2s ease;
-}
-
-.nav-links a:hover {
-    color: var(--color-accent);
-}
-
-
-/* Hero Section */
-.hero {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
-    padding: 70px 6%;
-}
-
-.hero > .container {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-}
-
-.hero-image {
-    flex: 1;
-    min-width: 0;
-}
-
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-/* Flower Collection */
-.flower-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: stretch;
-    gap: 24px;
-}
-
-.flower-card {
-    flex: 1 1 250px;
-    min-width: 0;
-    background-color: var(--color-paper);
-    border: 1px solid var(--color-border);
-}
-
-.flower-card img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-}
-
-.flower-card-content {
-    padding: 20px;
-}
-
-.flower-meaning {
-    display: inline-block;
-    color: var(--color-accent);
-    font-weight: 600;
-}
-
-/* Lyrics Section */
-.story-grid {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 40px;
-}
-
-.story-image {
-    width: 40%;
-    height: 450px;
-    object-fit: cover;
-}
-
-.lyrics-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.lyrics-content iframe {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* media queries */
-
-      @media (max-width: 768px) {
-
-    /* Navigation */
-    .nav-inner {
-        flex-direction: column;
-        justify-content: center;
-        padding: 16px 0;
-        gap: 12px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 18px;
-        font-size: 0.82rem;
-    }
