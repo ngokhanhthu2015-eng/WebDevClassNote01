@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rina's Garden - Build a Bouquet</title>
+
+  <!-- google fonts: Pixelify Sans (headings, buttons, flower names) + IBM Plex Mono (small text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+  <!-- connect the css file -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header: logo + the 3 game steps (the steps are hidden on phones) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">Rina’s Garden</p>
+      <ol class="steps">
+        <li class="step" id="step-pick">01&nbsp; Pick flowers</li>
+        <li class="step" id="step-wrap">02&nbsp; Wrap bouquet</li>
+        <li class="step" id="step-done">03&nbsp; Complete</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- All 3 screens live on this one page.
+       JavaScript adds or removes the "is-hidden" class so only one shows at a time. -->
+  <main>
+
+    <!-- ========== SCREEN 1: PICK FLOWERS ========== -->
+    <section class="screen" id="screen-pick">
+
+      <div class="intro">
+        <p class="eyebrow">FLOWER CART</p>
+        <h1 tabindex="-1">Pick your flowers</h1>
+        <p class="description">Pick five stems from the cart to build your bouquet.</p>
+      </div>
+
+      <!-- the flower cart: pictures stacked on top of each other with position: absolute -->
+      <div class="stage">
+        <div class="scene cart">
+          <img class="layer" src="img/scene/shop-wall.svg" alt="">
+          <img class="layer" src="img/scene/cart-frame.svg" alt="">
+
+          <!-- top shelf -->
+          <div class="shelf shelf-top">
+            <div class="shelf-back"></div>
+            <img class="wire" src="img/scene/wire-shelf.svg" alt="">
+
+            <div class="flower left rose">
+              <img class="bucket" src="img/scene/bucket-top.svg" alt="">
+              <img class="sprite" src="img/flowers/rose.png" alt="">
+              <button class="flower-button" type="button" data-flower="rose" aria-label="Add a rose">
+                <span class="flower-name">Rose</span><span class="plus">+</span>
+              </button>
+            </div>
+
+            <div class="flower middle calla-lily">
+              <img class="bucket" src="img/scene/bucket-top.svg" alt="">
+              <img class="sprite" src="img/flowers/calla-lily.png" alt="">
+              <button class="flower-button" type="button" data-flower="calla-lily" aria-label="Add a calla lily">
+                <span class="flower-name">Calla lily</span><span class="plus">+</span>
+              </button>
+            </div>
+
+            <div class="flower right peony">
+              <img class="bucket" src="img/scene/bucket-top.svg" alt="">
+              <img class="sprite" src="img/flowers/peony.png" alt="">
+              <button class="flower-button" type="button" data-flower="peony" aria-label="Add a peony">
+                <span class="flower-name">Peony</span><span class="plus">+</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- bottom shelf -->
+          <div class="shelf shelf-bottom">
+            <div class="shelf-back"></div>
+            <img class="wire" src="img/scene/wire-shelf.svg" alt="">
+
+            <div class="flower left daffodil">
+              <img class="bucket" src="img/scene/bucket-bottom.svg" alt="">
+              <img class="sprite" src="img/flowers/daffodil.png" alt="">
+              <button class="flower-button" type="button" data-flower="daffodil" aria-label="Add a daffodil">
+                <span class="flower-name">Daffodil</span><span class="plus">+</span>
+              </button>
+            </div>
+
+            <div class="flower middle lily-of-the-valley">
+              <img class="bucket" src="img/scene/bucket-bottom.svg" alt="">
+              <img class="sprite" src="img/flowers/lily-of-the-valley.png" alt="">
+              <button class="flower-button" type="button" data-flower="lily-of-the-valley" aria-label="Add a lily of the valley">
+                <span class="flower-name">Lily of the<br>valley</span><span class="plus">+</span>
+              </button>
+            </div>
+
+            <div class="flower right tulip">
+              <img class="bucket" src="img/scene/bucket-bottom.svg" alt="">
+              <img class="sprite" src="img/flowers/tulip.png" alt="">
+              <button class="flower-button" type="button" data-flower="tulip" aria-label="Add a tulip">
+                <span class="flower-name">Tulip</span><span class="plus">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- the bouquet tray -->
+      <div class="panel">
+        <div class="panel-inner">
+          <div class="panel-top">
+            <h2>Your bouquet</h2>
+            <p class="count" id="count">0 / 5 stems</p>
+          </div>
+
+          <div class="tray">
+            <!-- JavaScript fills this list with 5 slots -->
+            <ul class="slots" id="slots"></ul>
+            <button class="undo" id="undo" type="button">↶ Undo</button>
+          </div>
+
+          <button class="main-button" id="wrap-button" type="button">Wrap bouquet</button>
+          <p class="hint" id="hint" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 2: WRAP BOUQUET ========== -->
+    <section class="screen is-hidden" id="screen-wrap">
+
+      <div class="intro">
+        <p class="eyebrow">WRAPPING TABLE</p>
+        <h1 tabindex="-1">Wrap your bouquet</h1>
+        <p class="description">Choose a paper, then tie the ribbon.</p>
+      </div>
+
+      <div class="stage">
+        <div class="scene table">
+          <img class="layer" src="img/scene/tabletop.svg" alt="">
+          <!-- order matters: back of the paper, then flowers, then front of the paper -->
+          <div class="bouquet">
+            <img class="layer paper-back" src="img/scene/paper-back-lavender.svg" alt="">
+            <div class="stems"></div>
+            <img class="layer paper-front" src="img/scene/paper-front-lavender.svg" alt="">
+          </div>
+          <p class="paper-label" id="paper-label">LAVENDER</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-inner">
+          <h2>Wrapping paper</h2>
+          <div class="papers">
+            <button class="paper-button" type="button" data-paper="lavender">
+              <img src="img/scene/swatch-lavender.svg" alt="">
+              <span><span class="check">✓ </span>Lavender</span>
+            </button>
+            <button class="paper-button" type="button" data-paper="kraft">
+              <img src="img/scene/swatch-kraft.svg" alt="">
+              <span><span class="check">✓ </span>Kraft</span>
+            </button>
+            <button class="paper-button" type="button" data-paper="sage">
+              <img src="img/scene/swatch-sage.svg" alt="">
+              <span><span class="check">✓ </span>Sage</span>
+            </button>
+          </div>
+
+          <button class="main-button" id="ribbon-button" type="button">Tie the ribbon&nbsp; →</button>
+          <button class="back-button" id="back-button" type="button">‹ Back to flowers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 3: BOUQUET COMPLETE ========== -->
+    <section class="screen is-hidden" id="screen-done">
+
+      <div class="intro">
+        <p class="eyebrow">BOUQUET KEEPSAKE</p>
+        <h1 tabindex="-1">Bouquet complete!</h1>
+      </div>
+
+      <div class="stage">
+        <div class="scene keepsake">
+          <img class="layer" src="img/scene/keepsake-border.svg" alt="">
+          <div class="bouquet">
+            <img class="layer paper-back" src="img/scene/paper-back-lavender.svg" alt="">
+            <div class="stems"></div>
+            <img class="layer paper-front" src="img/scene/paper-front-lavender.svg" alt="">
+            <img class="layer ribbon" src="img/scene/ribbon.svg" alt="">
+          </div>
+          <p class="caption">Your bouquet is done!</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-inner">
+          <button class="main-button" id="again-button" type="button">Make another bouquet&nbsp; ↻</button>
+          <!-- change this href to any flower shop you like -->
+          <a class="shop-link" href="https://www.instagram.com/rinakngo/" target="_blank" rel="noopener">Want to buy a real bouquet? Click here</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- connect the javascript file -->
+  <script src="js/script.js"></script>
+</body>
+</html>

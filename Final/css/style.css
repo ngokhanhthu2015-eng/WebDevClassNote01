@@ -1,0 +1,713 @@
+/** COLOUR + FONT VARIABLES: change a colour here and it updates everywhere **/
+:root {
+  --cream: #faf4e4;
+  --paper: #fffaef;
+  --green-dark: #253a2c;
+  --green-text: #445347;
+  --green-line: #53735b;
+  --green-light: #dae6ce;
+  --shelf: #688168;
+  --lavender: #ede3f1;
+  --lavender-line: #dbcbe0;
+  --lavender-button: #d6c6df;
+  --plum: #453653;
+  --plum-soft: #584160;
+
+  --pixel: 'Pixelify Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+/** BASE STYLES **/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--green-dark);
+  font-family: var(--mono);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, p, ol, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+h1, h2, .logo, .main-button, .caption, .flower-name {
+  font-family: var(--pixel);
+  /* without this, Pixelify Sans joins "fl" into one odd shape in "flowers" */
+  font-variant-ligatures: none;
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  outline: none;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+button {
+  border: none;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--mono);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* shows keyboard users which button they are on */
+:focus-visible {
+  outline: 3px solid #79558d;
+  outline-offset: 2px;
+}
+
+/* JavaScript adds and removes this class to switch screens */
+.is-hidden {
+  display: none !important;
+}
+
+/** HEADER **/
+.site-header {
+  background: var(--green-dark);
+}
+
+.header-inner {
+  max-width: 1120px;
+  height: 78px;
+  margin: 0 auto;
+  padding: 0 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #fff7e9;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.steps {
+  display: flex;
+  gap: 12px;
+}
+
+.step {
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: #e2e9da;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.step.is-current {
+  background: var(--cream);
+  color: var(--green-dark);
+}
+
+/** SCREEN LAYOUT: picture on the left, text + panel on the right.
+    The empty rows (.) above and below keep the right side centred. **/
+.screen {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 54px 56px;
+  display: grid;
+  grid-template-columns: 504px 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    "stage ."
+    "stage intro"
+    "stage panel"
+    "stage .";
+  column-gap: 48px;
+  row-gap: 24px;
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.stage {
+  grid-area: stage;
+  min-height: 548px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel {
+  grid-area: panel;
+  padding: 24px;
+  background: var(--lavender);
+  border: 1px solid var(--lavender-line);
+  border-radius: 8px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--green-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--green-text);
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/** SCENES: the 3 illustrated pictures.
+    --px is the size of "one Figma pixel". Every size inside a scene is
+    multiplied by it, so changing --px makes the whole picture bigger or smaller. **/
+.scene {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(350 * var(--px));
+  overflow: hidden;
+  border-radius: calc(8 * var(--px));
+}
+
+/* the border sits on top so it does not push the pictures */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 1px solid var(--scene-line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* a picture that fills its parent completely */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cart {
+  --px: 1.3333px;
+  --scene-line: #d6c7b8;
+  height: calc(390 * var(--px));
+  background: #efe3d9;
+}
+
+.table {
+  --px: 1.4247px;
+  --scene-line: #d3bfd7;
+  height: calc(365 * var(--px));
+  background: #f0e5f2;
+}
+
+.keepsake {
+  --px: 1.2178px;
+  --scene-line: #cdb8cd;
+  height: calc(427 * var(--px));
+  background: #f4e7f1;
+}
+
+/** FLOWER CART **/
+.shelf {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(185 * var(--px));
+}
+
+.shelf-top {
+  top: 0;
+}
+
+.shelf-bottom {
+  top: calc(165 * var(--px));
+}
+
+.shelf-back {
+  position: absolute;
+  top: calc(103 * var(--px));
+  left: calc(24 * var(--px));
+  width: calc(306 * var(--px));
+  height: calc(34 * var(--px));
+  background: var(--shelf);
+}
+
+/* z-index order: bucket (1), flower (2), wire shelf (3), name button (4) */
+.wire {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  top: 0;
+  width: calc(64 * var(--px));
+  height: 100%;
+}
+
+.left   { left: calc(47 * var(--px)); }
+.middle { left: calc(145 * var(--px)); }
+.right  { left: calc(243 * var(--px)); }
+
+.bucket {
+  position: absolute;
+  z-index: 1;
+  top: calc(99 * var(--px));
+  left: 0;
+  width: 100%;
+  height: calc(48 * var(--px));
+}
+
+/* every flower stands on the same line and is centred over its bucket */
+.sprite {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(66 * var(--px));
+  left: 50%;
+  height: calc(var(--tall) * var(--px));
+  transform: translateX(-50%);
+  transform-origin: bottom;
+  transition: transform 0.2s ease;
+}
+
+/* how tall each flower is on the cart */
+.rose               { --tall: 101; }
+.calla-lily         { --tall: 97; }
+.peony              { --tall: 104; }
+.daffodil           { --tall: 100; }
+.lily-of-the-valley { --tall: 104; }
+.tulip              { --tall: 103; }
+
+.flower:hover .sprite {
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.flower-button {
+  position: absolute;
+  z-index: 4;
+  top: calc(136 * var(--px));
+  width: calc(94 * var(--px));
+  height: calc(30 * var(--px));
+  padding: 0 calc(4 * var(--px)) 0 calc(6 * var(--px));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--green-line);
+  border-radius: calc(3 * var(--px));
+  transition: background 0.2s ease;
+}
+
+.left .flower-button   { left: calc(-19 * var(--px)); }
+.middle .flower-button { left: calc(-17 * var(--px)); }
+.right .flower-button  { left: calc(-15 * var(--px)); }
+
+.flower-name {
+  font-size: calc(11 * var(--px));
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.plus {
+  width: calc(21 * var(--px));
+  height: calc(21 * var(--px));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--green-light);
+  border-radius: calc(2 * var(--px));
+  font-family: var(--pixel);
+  font-size: calc(18 * var(--px));
+  font-weight: 700;
+}
+
+.flower-button:hover:enabled {
+  background: var(--green-light);
+}
+
+.flower-button:disabled .plus {
+  opacity: 0.4;
+}
+
+/** BOUQUET TRAY **/
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.count, .hint {
+  color: var(--plum-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tray {
+  display: flex;
+  gap: 8px;
+}
+
+.slots {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.slot {
+  flex: 1;
+  height: 57px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9dcee;
+  border: 1px dashed #beacca;
+  border-radius: 4px;
+  color: #715f7e;
+  font-family: var(--pixel);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.slot.is-filled {
+  background: var(--paper);
+  border-style: solid;
+}
+
+.slot img {
+  height: 72%;
+}
+
+/* only the newest stem gets this class, so only that one pops */
+.slot.is-new img {
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); }
+  70%  { transform: scale(1.15); }
+  to   { transform: scale(1); }
+}
+
+.undo {
+  width: 76px;
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.undo:disabled {
+  opacity: 0.45;
+}
+
+.undo:hover:enabled, .back-button:hover {
+  text-decoration: underline;
+}
+
+/** BIG BUTTONS **/
+.main-button {
+  width: 100%;
+  height: 54px;
+  background: var(--green-dark);
+  border-radius: 4px;
+  color: var(--paper);
+  font-size: 22px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.main-button:hover:enabled {
+  background: #3a5743;
+}
+
+/* the locked "Wrap bouquet" button */
+.main-button:disabled {
+  background: var(--lavender-button);
+  color: #564762;
+}
+
+.back-button {
+  height: 29px;
+  color: var(--plum);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.shop-link {
+  padding: 2px 0;
+  color: var(--green-dark);
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.shop-link:hover {
+  text-decoration: underline;
+}
+
+/** WRAPPING PAPER CHOICES **/
+.papers {
+  display: flex;
+  gap: 8px;
+}
+
+.paper-button {
+  flex: 1;
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: var(--paper);
+  border: 1px solid #ccbfd0;
+  border-radius: 4px;
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.paper-button:hover {
+  background: #f3e9f6;
+}
+
+.paper-button.is-selected {
+  background: #e3d2ed;
+  border-color: #79558d;
+}
+
+.check {
+  display: none;
+}
+
+.is-selected .check {
+  display: inline;
+}
+
+/** THE BOUQUET: back paper, flowers, front paper, ribbon **/
+.bouquet {
+  position: absolute;
+  left: calc(40 * var(--px));
+  width: calc(270 * var(--px));
+  height: calc(280 * var(--px));
+}
+
+.table .bouquet {
+  top: calc(37 * var(--px));
+}
+
+.keepsake .bouquet {
+  top: calc(64 * var(--px));
+}
+
+/* clip-path hides any stem or leaf that would poke out under the paper */
+.stems {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 40%, 92% 41%, 83.5% 53.5%, 17.5% 53.5%, 8% 38.5%, 0% 38.5%);
+}
+
+/* --x and --y are the middle of the flower, --turn is how much it leans */
+.stem {
+  position: absolute;
+  left: calc(var(--x) * var(--px));
+  top: calc(var(--y) * var(--px));
+  height: calc(var(--tall) * var(--px));
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+/* the 5 places in the bouquet, in the order the flowers were picked */
+.stem-1 { --x: 107.5; --y: 111.5; --tall: 153; --turn: -15deg; z-index: 2; }
+.stem-2 { --x: 146.7; --y: 164.8; --tall: 148; --turn: 9deg;   z-index: 5; }
+.stem-3 { --x: 176.2; --y: 125.4; --tall: 162; --turn: 20deg;  z-index: 4; }
+.stem-4 { --x: 150.6; --y: 114.2; --tall: 151; --turn: 1deg;   z-index: 3; }
+.stem-5 { --x: 80.9;  --y: 129.2; --tall: 142; --turn: -22deg; z-index: 1; }
+
+.ribbon {
+  transform-origin: 50% 78%;
+  animation: pop 0.4s ease;
+}
+
+.paper-label {
+  position: absolute;
+  top: calc(330 * var(--px));
+  left: calc(122 * var(--px));
+  width: calc(106 * var(--px));
+  height: calc(22 * var(--px));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e5d5ed;
+  border-radius: calc(3 * var(--px));
+  color: var(--plum);
+  font-size: calc(10 * var(--px));
+  font-weight: 500;
+}
+
+.caption {
+  position: absolute;
+  top: calc(348 * var(--px));
+  left: 0;
+  width: 100%;
+  height: calc(48 * var(--px));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--plum);
+  font-size: calc(24 * var(--px));
+  font-weight: 700;
+}
+
+/** TABLET + PHONE: everything stacks into one column **/
+@media (max-width: 1099px) {
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .screen {
+    flex: 1;
+    max-width: none;
+    padding: 14px 0 0;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "intro"
+      "stage"
+      "panel";
+    row-gap: 0;
+  }
+
+  .intro, .panel-inner {
+    width: 100%;
+    max-width: 530px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .eyebrow, .description {
+    display: none;
+  }
+
+  /* the picture fills the screen minus 20px each side, but stops growing at 1.4 */
+  .cart, .table, .keepsake {
+    --px: min(calc((100vw - 40px) / 350), 1.4px);
+  }
+
+  .stage {
+    min-height: 0;
+    padding: 12px 0 37px;
+  }
+
+  .panel {
+    padding: 13px 0 24px;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* the last screen has no lavender panel on phones */
+  #screen-done .intro {
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  #screen-done .stage {
+    padding-bottom: 29px;
+  }
+
+  #screen-done .panel {
+    padding-top: 0;
+    background: none;
+  }
+}
+
+/** PHONE ONLY: no steps in the header, smaller text and buttons **/
+@media (max-width: 767px) {
+  .header-inner {
+    height: 58px;
+  }
+
+  .steps, .count {
+    display: none;
+  }
+
+  h1 {
+    font-size: min(34px, 8.7vw);
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .panel-inner {
+    gap: 10px;
+  }
+
+  .main-button {
+    height: 44px;
+  }
+
+  .slot {
+    height: 49px;
+    font-size: 19px;
+  }
+
+  .tray, .slots, .papers {
+    gap: 7px;
+  }
+
+  .undo {
+    width: 60px;
+    font-size: 11px;
+  }
+
+  .paper-button {
+    height: 65px;
+    font-size: 11px;
+  }
+}
+
+/** turns animation off for people who ask their computer for less motion **/
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
